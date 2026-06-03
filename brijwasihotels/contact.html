@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us & Store Locator | Brijwasi Sweets</title>
+  <meta name="description" content="Get in touch with Brijwasi Sweets. Visit our Mathura store, order via phone, or send an online inquiry.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Festive Banner -->
+  <div class="festive-banner">
+    ✨ Festive Celebration Sale: Free Delivery on orders above ₹999! ✨
+  </div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <a href="index.html">
+          <span class="logo-icon-gold">🦚</span> Brijwasi
+        </a>
+      </div>
+      
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="category.html?cat=sweets">Sweets</a></li>
+          <li><a href="category.html?cat=chocolates">Chocolates</a></li>
+          <li><a href="category.html?cat=namkeens">Namkeens</a></li>
+          <li><a href="category.html?cat=bakery">Bakery</a></li>
+          <li><a href="category.html?cat=hampers">Gift Hampers</a></li>
+          <li><a href="track.html">Track Order</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-icons">
+        <a href="contact.html" title="Quick Order Phone" class="active"><i class="fas fa-phone"></i> +91 81719 60038</a>
+        <a href="cart.html" title="Shopping Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <a href="about.html" title="Heritage & About"><i class="fas fa-history"></i></a>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Title Banner -->
+  <div class="category-page-header">
+    <div class="container">
+      <h1>Get In Touch With Us</h1>
+      <p>Whether you need a custom wedding catering order, festival bulk hampers, or simple support, we are here.</p>
+    </div>
+  </div>
+
+  <!-- Contact & Forms Layout -->
+  <section class="section-padding container">
+    <div class="contact-layout">
+      <!-- Info sidebar -->
+      <div class="contact-info-panel" data-scroll>
+        <!-- Store Address -->
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-details">
+            <h3>Mathura Kitchen & Store</h3>
+            <p>Main Market, Near Temple Gate 1, Mathura, Uttar Pradesh, 281001, India</p>
+          </div>
+        </div>
+
+        <!-- Phone Contact -->
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <div class="contact-details">
+            <h3>Phone Order & Support</h3>
+            <p>Direct Orders: <a href="tel:+918171960038" style="font-weight: 700; color: var(--color-maroon);">+91 81719 60038</a></p>
+            <p>Customer Support: +91 81719 60000</p>
+          </div>
+        </div>
+
+        <!-- Email Contact -->
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-details">
+            <h3>Email Support</h3>
+            <p><a href="mailto:support@brijwasi.com">support@brijwasi.com</a></p>
+            <p><a href="mailto:info@brijwasi.com">info@brijwasi.com</a></p>
+          </div>
+        </div>
+
+        <!-- Timings -->
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div class="contact-details">
+            <h3>Store Operating Hours</h3>
+            <p>Monday - Sunday: 8:00 AM - 10:00 PM (IST)</p>
+            <p style="font-size: 0.8rem; color: var(--color-text-muted); font-style: italic;">*Open on all national and religious festivals.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-panel" data-scroll>
+        <h3>Send An Inquiry</h3>
+        <form id="contact-inquiry-form">
+          <div class="form-control" style="margin-bottom: 20px;">
+            <label for="contact-name">Full Name *</label>
+            <input type="text" id="contact-name" placeholder="E.g. Shivam Mishra" required>
+          </div>
+          <div class="form-control" style="margin-bottom: 20px;">
+            <label for="contact-email">Email Address *</label>
+            <input type="email" id="contact-email" placeholder="E.g. shivam@gmail.com" required>
+          </div>
+          <div class="form-control" style="margin-bottom: 20px;">
+            <label for="contact-phone">Phone Number *</label>
+            <input type="tel" id="contact-phone" placeholder="E.g. 9897123456" pattern="[0-9]{10}" title="Ten digit mobile number" required>
+          </div>
+          <div class="form-control" style="margin-bottom: 20px;">
+            <label for="contact-subject">Subject *</label>
+            <input type="text" id="contact-subject" placeholder="E.g. Wedding Gift Hampers / Bulk Order" required>
+          </div>
+          <div class="form-control" style="margin-bottom: 25px;">
+            <label for="contact-msg">Your Message *</label>
+            <textarea id="contact-msg" rows="5" placeholder="Details of your request..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Map viewport -->
+    <div class="map-section" data-scroll>
+      <div class="section-header" style="margin-bottom: 30px;">
+        <h2>Locate Our Mathura Store</h2>
+      </div>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14197.876793132039!2d77.67490059999999!3d27.189445100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3973715c0e27f6dd%3A0xf63991206d289053!2sMathura%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-column footer-about">
+        <h3>Brijwasi Sweets</h3>
+        <p>Originating from Mathura, the holy city of Lord Krishna, bringing authentic handcrafted heritage sweets and treats to sweet-lovers across India.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Shop Now</h3>
+        <ul>
+          <li><a href="category.html?cat=sweets">Traditional Sweets</a></li>
+          <li><a href="category.html?cat=chocolates">Delice Chocolates</a></li>
+          <li><a href="category.html?cat=namkeens">Crispy Namkeens</a></li>
+          <li><a href="category.html?cat=bakery">Oven-Fresh Bakery</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Customer Support</h3>
+        <ul>
+          <li><a href="contact.html">Shipping & Delivery</a></li>
+          <li><a href="contact.html">Returns & Refund Policy</a></li>
+          <li><a href="contact.html">Terms & Conditions</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Store Contacts</h3>
+        <p class="contact-info">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Main Market, Mathura, Uttar Pradesh, 281001, India</span>
+        </p>
+        <p class="contact-info">
+          <i class="fas fa-phone-alt"></i>
+          <span>+91 81719 60038</span>
+        </p>
+        <p class="contact-info">
+          <i class="fas fa-envelope"></i>
+          <span>support@brijwasi.com</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Brijwasi Sweets. All rights reserved. Brand Legacy of Mathura.</p>
+      <p>Quick Order: <a href="tel:+918171960038">+91 81719 60038</a> | <a href="http://store.brijwasi.com" target="_blank">store.brijwasi.com</a></p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Quick Order Float -->
+  <a href="#" class="whatsapp-float" aria-label="WhatsApp Order Now">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- JavaScript references -->
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+
+  <!-- Contact Form handler -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("contact-inquiry-form");
+      
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        // Show success toast notifications
+        if (typeof window.showToast === "function") {
+          window.showToast("Inquiry submitted! We will contact you soon. 🙏");
+        } else {
+          alert("Thank you! We will get in touch shortly.");
+        }
+        
+        // Reset form
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

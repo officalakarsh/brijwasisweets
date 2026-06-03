@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart & Checkout | Brijwasi Sweets</title>
+  <meta name="description" content="View items in your cart, calculate taxes and shipping, and checkout securely. Quick order options via WhatsApp.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Festive Banner -->
+  <div class="festive-banner">
+    ✨ Festive Celebration Sale: Free Delivery on orders above ₹999! ✨
+  </div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <a href="index.html">
+          <span class="logo-icon-gold">🦚</span> Brijwasi
+        </a>
+      </div>
+      
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="category.html?cat=sweets">Sweets</a></li>
+          <li><a href="category.html?cat=chocolates">Chocolates</a></li>
+          <li><a href="category.html?cat=namkeens">Namkeens</a></li>
+          <li><a href="category.html?cat=bakery">Bakery</a></li>
+          <li><a href="category.html?cat=hampers">Gift Hampers</a></li>
+          <li><a href="track.html">Track Order</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-icons">
+        <a href="contact.html" title="Quick Order Phone"><i class="fas fa-phone"></i> +91 81719 60038</a>
+        <a href="cart.html" title="Shopping Cart" class="active">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <a href="about.html" title="Heritage & About"><i class="fas fa-history"></i></a>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shopping Cart Title -->
+  <div class="category-page-header">
+    <div class="container">
+      <h1>Your Selected Indulgences</h1>
+      <p>Review items in your cart and proceed to checkout.</p>
+    </div>
+  </div>
+
+  <!-- Cart Display Area -->
+  <section class="section-padding container">
+    <!-- Success Order Confirmation View (Initially Hidden) -->
+    <div id="checkout-success-panel" style="display: none;">
+      <div class="confirmation-panel">
+        <i class="far fa-check-circle"></i>
+        <h2>Order Placed Successfully!</h2>
+        <p>Your order has been compiled and forwarded to our Mathura kitchen. A copy of your order invoice has been opened on WhatsApp for tracking and fulfillment confirmation.</p>
+        <p>Please note down your Order ID to track its progress:</p>
+        <div class="order-id-box" id="success-order-id">BRJ-000000</div>
+        <div class="confirmation-actions">
+          <a href="track.html" class="btn btn-primary">Track Order</a>
+          <a href="index.html" class="btn btn-secondary">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Cart View -->
+    <div id="active-cart-panel">
+      <!-- Empty Cart Message -->
+      <div id="cart-empty-view" class="cart-empty-message" style="display: none;">
+        <i class="fas fa-shopping-basket"></i>
+        <h2>Your cart is empty</h2>
+        <p style="margin: 15px 0 30px; color: var(--color-text-muted);">You haven't added any sweets or hampers yet. Walk into our shop to select Mathura's finest.</p>
+        <a href="category.html" class="btn btn-primary">Shop Delicacies</a>
+      </div>
+
+      <!-- Main Cart Layout Grid -->
+      <div id="cart-grid-view" class="cart-layout">
+        <!-- Cart Items List -->
+        <div class="cart-items-panel">
+          <div class="cart-table-header">
+            <div>Delicacy</div>
+            <div>Price</div>
+            <div>Quantity</div>
+            <div style="text-align: right;">Subtotal</div>
+          </div>
+          <div id="cart-items-container">
+            <!-- Dynamically populated rows -->
+          </div>
+
+          <!-- Checkout Details Form -->
+          <div class="checkout-form-section">
+            <h3 class="sidebar-title" style="margin-bottom: 25px; border-bottom: none; font-size: 1.6rem; color: var(--color-maroon);">
+              Delivery Details
+            </h3>
+            
+            <form id="checkout-form">
+              <div class="form-grid">
+                <div class="form-control">
+                  <label for="bill-name">Full Name *</label>
+                  <input type="text" id="bill-name" placeholder="E.g. Rajesh Kumar" required>
+                </div>
+                <div class="form-control">
+                  <label for="bill-phone">Phone Number (WhatsApp preferred) *</label>
+                  <input type="tel" id="bill-phone" placeholder="E.g. 9876543210" pattern="[0-9]{10}" title="Ten digit mobile number" required>
+                </div>
+                <div class="form-control form-full">
+                  <label for="bill-email">Email Address *</label>
+                  <input type="email" id="bill-email" placeholder="E.g. rajesh@gmail.com" required>
+                </div>
+                <div class="form-control form-full">
+                  <label for="bill-address">Delivery Address *</label>
+                  <input type="text" id="bill-address" placeholder="Flat, Street, Area info" required>
+                </div>
+                <div class="form-control">
+                  <label for="bill-city">City *</label>
+                  <input type="text" id="bill-city" placeholder="E.g. Mathura" required>
+                </div>
+                <div class="form-control">
+                  <label for="bill-state">State *</label>
+                  <input type="text" id="bill-state" placeholder="E.g. Uttar Pradesh" required>
+                </div>
+                <div class="form-control">
+                  <label for="bill-pincode">Pincode *</label>
+                  <input type="text" id="bill-pincode" placeholder="6-digit ZIP" pattern="[0-9]{6}" title="Six digit postal code" required>
+                </div>
+                <div class="form-control">
+                  <label for="bill-payment">Payment Method *</label>
+                  <select id="bill-payment" required>
+                    <option value="UPI / Online Payment">UPI (Paytm / GPay / PhonePe)</option>
+                    <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                    <option value="Credit / Debit Card">Credit / Debit Card</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Order Summary Box -->
+        <aside class="order-summary-panel">
+          <h3 class="summary-title">Summary</h3>
+          
+          <!-- Free shipping meter -->
+          <div class="free-shipping-meter">
+            <span id="shipping-meter-text">Add ₹199 more for FREE delivery!</span>
+            <div class="meter-bar-bg">
+              <div class="meter-bar-fill" id="shipping-meter-fill"></div>
+            </div>
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>₹<span id="summary-subtotal">0</span></span>
+          </div>
+          <div class="summary-row">
+            <span>GST (5%)</span>
+            <span>₹<span id="summary-gst">0</span></span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span id="summary-delivery">₹100</span>
+          </div>
+          
+          <div class="summary-row total">
+            <span>Grand Total</span>
+            <span>₹<span id="summary-total">0</span></span>
+          </div>
+
+          <button id="place-order-btn" class="btn btn-saffron checkout-btn" style="margin-top: 20px;">
+            <i class="fas fa-check-double" style="margin-right: 8px;"></i> Place Order via WhatsApp
+          </button>
+          
+          <p style="font-size: 0.75rem; color: var(--color-text-muted); text-align: center; margin-top: 15px; line-height: 1.3;">
+            *Clicking placing order compiles your items and forwards details directly to our shop via WhatsApp.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-column footer-about">
+        <h3>Brijwasi Sweets</h3>
+        <p>Originating from Mathura, the holy city of Lord Krishna, bringing authentic handcrafted heritage sweets and treats to sweet-lovers across India.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Shop Now</h3>
+        <ul>
+          <li><a href="category.html?cat=sweets">Traditional Sweets</a></li>
+          <li><a href="category.html?cat=chocolates">Delice Chocolates</a></li>
+          <li><a href="category.html?cat=namkeens">Crispy Namkeens</a></li>
+          <li><a href="category.html?cat=bakery">Oven-Fresh Bakery</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Customer Support</h3>
+        <ul>
+          <li><a href="contact.html">Shipping & Delivery</a></li>
+          <li><a href="contact.html">Returns & Refund Policy</a></li>
+          <li><a href="contact.html">Terms & Conditions</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Store Contacts</h3>
+        <p class="contact-info">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Main Market, Mathura, Uttar Pradesh, 281001, India</span>
+        </p>
+        <p class="contact-info">
+          <i class="fas fa-phone-alt"></i>
+          <span>+91 81719 60038</span>
+        </p>
+        <p class="contact-info">
+          <i class="fas fa-envelope"></i>
+          <span>support@brijwasi.com</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Brijwasi Sweets. All rights reserved. Brand Legacy of Mathura.</p>
+      <p>Quick Order: <a href="tel:+918171960038">+91 81719 60038</a> | <a href="http://store.brijwasi.com" target="_blank">store.brijwasi.com</a></p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Quick Order Float -->
+  <a href="#" class="whatsapp-float" aria-label="WhatsApp Order Now">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- JavaScript references -->
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+
+  <!-- Cart Page Rendering Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const itemsContainer = document.getElementById("cart-items-container");
+      const cartGridPanel = document.getElementById("cart-grid-view");
+      const cartEmptyView = document.getElementById("cart-empty-view");
+      const activeCartPanel = document.getElementById("active-cart-panel");
+      const successPanel = document.getElementById("checkout-success-panel");
+
+      const subtotalEl = document.getElementById("summary-subtotal");
+      const gstEl = document.getElementById("summary-gst");
+      const deliveryEl = document.getElementById("summary-delivery");
+      const totalEl = document.getElementById("summary-total");
+      
+      const meterText = document.getElementById("shipping-meter-text");
+      const meterFill = document.getElementById("shipping-meter-fill");
+      
+      const placeOrderBtn = document.getElementById("place-order-btn");
+      const checkoutForm = document.getElementById("checkout-form");
+
+      // Listen for cart changes
+      window.addEventListener("cartUpdated", renderCart);
+      
+      function renderCart() {
+        const items = window.getCartItems();
+
+        if (items.length === 0) {
+          cartGridPanel.style.display = "none";
+          cartEmptyView.style.display = "block";
+          return;
+        }
+
+        cartEmptyView.style.display = "none";
+        cartGridPanel.style.display = "grid";
+
+        // Draw items
+        itemsContainer.innerHTML = items.map(item => `
+          <div class="cart-item-row">
+            <div class="cart-item-details">
+              <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+              <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <p>Weight: ${item.weight}</p>
+              </div>
+            </div>
+            <div class="cart-item-price">₹${item.price}</div>
+            <div>
+              <div class="quantity-selector" style="height: 38px; width: 110px;">
+                <button onclick="decrementQuantity('${item.id}', '${item.weight}')">-</button>
+                <input type="text" value="${item.quantity}" readonly style="font-size: 0.9rem;">
+                <button onclick="incrementQuantity('${item.id}', '${item.weight}')">+</button>
+              </div>
+            </div>
+            <div style="text-align: right; display: flex; align-items: center; justify-content: flex-end;">
+              <span class="cart-item-subtotal">₹${item.price * item.quantity}</span>
+              <button onclick="removeFromCart('${item.id}', '${item.weight}')" class="cart-remove-btn" title="Remove Item">
+                <i class="far fa-trash-alt"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        // Recalculate invoice totals
+        const subtotal = window.getCartSubtotal();
+        const gst = Math.round(subtotal * 0.05); // 5% GST
+        const deliveryFee = subtotal >= 999 ? 0 : 100;
+        const total = subtotal + gst + deliveryFee;
+
+        subtotalEl.textContent = subtotal;
+        gstEl.textContent = gst;
+        
+        if (deliveryFee === 0) {
+          deliveryEl.textContent = "FREE";
+          deliveryEl.style.color = "#25D366";
+          deliveryEl.style.fontWeight = "700";
+        } else {
+          deliveryEl.textContent = `₹${deliveryFee}`;
+          deliveryEl.style.color = "var(--color-navy)";
+          deliveryEl.style.fontWeight = "400";
+        }
+
+        totalEl.textContent = total;
+
+        // Shipping progress bar update
+        if (subtotal >= 999) {
+          meterText.textContent = "Congratulations! You qualified for FREE Delivery! 🎉";
+          meterFill.style.width = "100%";
+        } else {
+          const needed = 999 - subtotal;
+          meterText.textContent = `Add ₹${needed} more for FREE Delivery!`;
+          const pct = (subtotal / 999) * 100;
+          meterFill.style.width = `${pct}%`;
+        }
+      }
+
+      // Quantity adjustments helpers
+      window.incrementQuantity = function(productId, weight) {
+        const item = window.getCartItems().find(i => i.id === productId && i.weight === weight);
+        if (item) {
+          window.updateCartQuantity(productId, weight, item.quantity + 1);
+        }
+      };
+
+      window.decrementQuantity = function(productId, weight) {
+        const item = window.getCartItems().find(i => i.id === productId && i.weight === weight);
+        if (item) {
+          window.updateCartQuantity(productId, weight, item.quantity - 1);
+        }
+      };
+
+      // Order placement submit handler
+      placeOrderBtn.addEventListener("click", () => {
+        // Trigger HTML5 validation on checkout form
+        if (!checkoutForm.checkValidity()) {
+          checkoutForm.reportValidity();
+          return;
+        }
+
+        // Gather delivery data
+        const shippingInfo = {
+          name: document.getElementById("bill-name").value,
+          phone: document.getElementById("bill-phone").value,
+          email: document.getElementById("bill-email").value,
+          address: document.getElementById("bill-address").value,
+          city: document.getElementById("bill-city").value,
+          state: document.getElementById("bill-state").value,
+          pincode: document.getElementById("bill-pincode").value,
+          paymentMethod: document.getElementById("bill-payment").value
+        };
+
+        // Create an order ID
+        const randomId = "BRJ-" + Math.floor(100000 + Math.random() * 900000);
+
+        // Store order details in localStorage for tracking simulator
+        const trackingList = JSON.parse(localStorage.getItem("brijwasi_tracking_orders") || "[]");
+        trackingList.push({
+          orderId: randomId,
+          date: new Date().toLocaleDateString('en-IN'),
+          status: "Placed",
+          items: window.getCartItems(),
+          subtotal: window.getCartSubtotal(),
+          total: window.getCartSubtotal() + Math.round(window.getCartSubtotal() * 0.05) + (window.getCartSubtotal() >= 999 ? 0 : 100),
+          shipping: shippingInfo
+        });
+        localStorage.setItem("brijwasi_tracking_orders", JSON.stringify(trackingList));
+
+        // Submit via WhatsApp
+        window.checkoutViaWhatsApp(shippingInfo);
+
+        // Clear Cart
+        window.clearCart();
+
+        // Switch to success confirmation screen
+        document.getElementById("success-order-id").textContent = randomId;
+        activeCartPanel.style.display = "none";
+        successPanel.style.display = "block";
+        window.scrollTo(0, 0);
+      });
+
+      // Run initial render
+      renderCart();
+    });
+  </script>
+</body>
+</html>

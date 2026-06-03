@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Brijwasi Sweets</title>
+  <meta name="description" content="View ingredients, shelf life, details, and reviews of handcrafted delicacies from Brijwasi Sweets.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Festive Banner -->
+  <div class="festive-banner">
+    ✨ Festive Celebration Sale: Free Delivery on orders above ₹999! ✨
+  </div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <a href="index.html">
+          <span class="logo-icon-gold">🦚</span> Brijwasi
+        </a>
+      </div>
+      
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="category.html?cat=sweets">Sweets</a></li>
+          <li><a href="category.html?cat=chocolates">Chocolates</a></li>
+          <li><a href="category.html?cat=namkeens">Namkeens</a></li>
+          <li><a href="category.html?cat=bakery">Bakery</a></li>
+          <li><a href="category.html?cat=hampers">Gift Hampers</a></li>
+          <li><a href="track.html">Track Order</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-icons">
+        <a href="contact.html" title="Quick Order Phone"><i class="fas fa-phone"></i> +91 81719 60038</a>
+        <a href="cart.html" title="Shopping Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <a href="about.html" title="Heritage & About"><i class="fas fa-history"></i></a>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Detail Section -->
+  <section class="section-padding container">
+    <div id="product-not-found" class="text-center" style="display: none; padding: 100px 0;">
+      <i class="fas fa-exclamation-triangle" style="font-size: 3.5rem; color: var(--color-gold); margin-bottom: 20px;"></i>
+      <h2>Delicacy Not Found</h2>
+      <p style="margin: 15px 0 30px; color: var(--color-text-muted);">The product you are looking for does not exist or has been removed.</p>
+      <a href="category.html" class="btn btn-primary">Back to Shop</a>
+    </div>
+
+    <div id="product-detail-content">
+      <!-- Breadcrumb -->
+      <div style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 20px;">
+        <a href="index.html">Home</a> &gt; 
+        <a href="category.html" id="breadcrumb-category">Shop</a> &gt; 
+        <span id="breadcrumb-title" style="color: var(--color-maroon); font-weight: 700;">Product</span>
+      </div>
+
+      <div class="product-detail-grid">
+        <!-- Gallery -->
+        <div class="product-gallery">
+          <img id="product-detail-img" src="" alt="">
+        </div>
+
+        <!-- Info Column -->
+        <div class="product-detail-info">
+          <span class="product-badge bestseller" id="product-detail-badge" style="position: static; width: fit-content; margin-bottom: 15px;">Bestseller</span>
+          
+          <h1 class="product-title" id="product-detail-name">Product Name</h1>
+          
+          <div class="product-meta-row">
+            <div class="product-rating" id="product-detail-rating"><i class="fas fa-star"></i> 5.0 (0 reviews)</div>
+            <div style="color: var(--color-text-muted);">|</div>
+            <div style="color: #25D366; font-weight: 700;"><i class="fas fa-circle" style="font-size: 0.7rem; margin-right: 5px;"></i> In Stock</div>
+          </div>
+
+          <div class="product-detail-price">₹<span id="product-price-val">0</span></div>
+          
+          <p class="product-description-text" id="product-detail-desc">Short description text...</p>
+
+          <!-- Weight chips selector -->
+          <div class="variant-selector-group">
+            <div class="variant-label">Select Weight / Quantity:</div>
+            <div class="variant-chips" id="product-variants-container">
+              <!-- Dynamically populated chips -->
+            </div>
+          </div>
+
+          <!-- Purchase Action row -->
+          <div class="purchase-actions">
+            <div class="quantity-selector">
+              <button id="qty-minus">-</button>
+              <input type="number" id="qty-input" value="1" min="1" max="20" readonly>
+              <button id="qty-plus">+</button>
+            </div>
+            <button id="add-to-cart-btn" class="btn btn-primary btn-detail-add">
+              <i class="fas fa-shopping-basket"></i> Add to Cart
+            </button>
+          </div>
+
+          <!-- Key specifications -->
+          <div class="spec-list">
+            <div class="spec-item">
+              <div class="spec-name">Category</div>
+              <div class="spec-val" id="spec-category">Sweets</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-name">Shelf Life</div>
+              <div class="spec-val" id="spec-shelflife">15 Days</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-name">Origin</div>
+              <div class="spec-val">Mathura, Uttar Pradesh</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabbed Section -->
+      <div class="product-tabs">
+        <div class="tab-headers">
+          <div class="tab-header active" data-tab="desc">Our Story & Taste</div>
+          <div class="tab-header" data-tab="ingredients">Ingredients & Purity</div>
+          <div class="tab-header" data-tab="shipping">Packaging & Delivery</div>
+        </div>
+        <div class="tab-contents">
+          <!-- Description Tab -->
+          <div class="tab-content active" id="tab-desc">
+            <p id="product-long-desc">Long description about heritage sweet making...</p>
+          </div>
+          <!-- Ingredients Tab -->
+          <div class="tab-content" id="tab-ingredients">
+            <p id="product-ingredients">Ingredients list...</p>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: var(--color-text-muted); font-style: italic;">
+              *All our sweets are processed in a facilities that handle milk proteins, nuts, and wheat gluten. No added preservatives are used in traditional items.
+            </p>
+          </div>
+          <!-- Shipping Tab -->
+          <div class="tab-content" id="tab-shipping">
+            <p>We pack our traditional sweets using high-grade vacuum-sealed food containers. This ensures the sweets remain fresh, moisture-controlled, and hygienic during transport across India.</p>
+            <p style="margin-top: 10px;"><strong>Dispatch Timeline:</strong> Orders are dispatched from Mathura within 24-48 hours. Delivery takes 2-3 business days to metro cities and 4-5 business days to other locations.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products Section -->
+      <div class="section-padding" style="border-top: 1px solid rgba(184, 134, 11, 0.15); margin-top: 40px;">
+        <div class="section-header" style="margin-bottom: 40px; text-align: left;">
+          <h2 style="font-size: 2.2rem;">Related Delicacies</h2>
+        </div>
+        <div class="products-grid" id="related-products-grid">
+          <!-- Dynamically populated related products -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-column footer-about">
+        <h3>Brijwasi Sweets</h3>
+        <p>Originating from Mathura, the holy city of Lord Krishna, bringing authentic handcrafted heritage sweets and treats to sweet-lovers across India.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Shop Now</h3>
+        <ul>
+          <li><a href="category.html?cat=sweets">Traditional Sweets</a></li>
+          <li><a href="category.html?cat=chocolates">Delice Chocolates</a></li>
+          <li><a href="category.html?cat=namkeens">Crispy Namkeens</a></li>
+          <li><a href="category.html?cat=bakery">Oven-Fresh Bakery</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Customer Support</h3>
+        <ul>
+          <li><a href="contact.html">Shipping & Delivery</a></li>
+          <li><a href="contact.html">Returns & Refund Policy</a></li>
+          <li><a href="contact.html">Terms & Conditions</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Store Contacts</h3>
+        <p class="contact-info">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Main Market, Mathura, Uttar Pradesh, 281001, India</span>
+        </p>
+        <p class="contact-info">
+          <i class="fas fa-phone-alt"></i>
+          <span>+91 81719 60038</span>
+        </p>
+        <p class="contact-info">
+          <i class="fas fa-envelope"></i>
+          <span>support@brijwasi.com</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Brijwasi Sweets. All rights reserved. Brand Legacy of Mathura.</p>
+      <p>Quick Order: <a href="tel:+918171960038">+91 81719 60038</a> | <a href="http://store.brijwasi.com" target="_blank">store.brijwasi.com</a></p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Quick Order Float -->
+  <a href="#" class="whatsapp-float" aria-label="WhatsApp Order Now">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- JavaScript references -->
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+
+  <!-- Product Detail Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const data = window.BrijwasiData;
+      if (!data) return;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get("id");
+
+      const notFoundPanel = document.getElementById("product-not-found");
+      const contentPanel = document.getElementById("product-detail-content");
+
+      // Find product
+      const product = data.products.find(p => p.id === productId);
+      if (!product) {
+        notFoundPanel.style.display = "block";
+        contentPanel.style.display = "none";
+        return;
+      }
+
+      // Populate basic info
+      document.getElementById("breadcrumb-title").textContent = product.name;
+      document.getElementById("breadcrumb-category").textContent = product.category.charAt(0).toUpperCase() + product.category.slice(1);
+      document.getElementById("breadcrumb-category").href = `category.html?cat=${product.category}`;
+      
+      document.getElementById("product-detail-name").textContent = product.name;
+      document.getElementById("product-detail-img").src = product.image;
+      document.getElementById("product-detail-img").alt = product.name;
+      document.getElementById("product-detail-desc").textContent = product.description;
+      document.getElementById("product-detail-rating").innerHTML = `<i class="fas fa-star"></i> ${product.rating} (${product.reviewsCount} customer reviews)`;
+      
+      document.getElementById("spec-category").textContent = product.category.charAt(0).toUpperCase() + product.category.slice(1);
+      document.getElementById("spec-shelflife").textContent = product.shelfLife;
+      
+      document.getElementById("product-long-desc").textContent = product.longDescription;
+      document.getElementById("product-ingredients").textContent = product.ingredients;
+
+      // Handle bestseller badge
+      const badgeEl = document.getElementById("product-detail-badge");
+      if (product.bestseller) {
+        badgeEl.textContent = "Bestseller";
+        badgeEl.className = "product-badge bestseller";
+      } else if (product.new) {
+        badgeEl.textContent = "New";
+        badgeEl.className = "product-badge new";
+      } else {
+        badgeEl.style.display = "none";
+      }
+
+      // Track active variant
+      let activeVariantIndex = 0;
+
+      // Render weight variant chips
+      const chipsContainer = document.getElementById("product-variants-container");
+      chipsContainer.innerHTML = product.variants.map((v, index) => `
+        <div class="variant-chip ${index === 0 ? 'active' : ''}" data-index="${index}">
+          ${v.weight}
+        </div>
+      `).join('');
+
+      // Set initial price
+      updatePrice();
+
+      function updatePrice() {
+        const variant = product.variants[activeVariantIndex];
+        document.getElementById("product-price-val").textContent = variant.price;
+      }
+
+      // Variant click listeners
+      chipsContainer.addEventListener("click", (e) => {
+        if (e.target.classList.contains("variant-chip")) {
+          document.querySelectorAll(".variant-chip").forEach(chip => chip.classList.remove("active"));
+          e.target.classList.add("active");
+          activeVariantIndex = parseInt(e.target.dataset.index);
+          updatePrice();
+        }
+      });
+
+      // Quantity selector listeners
+      const qtyInput = document.getElementById("qty-input");
+      document.getElementById("qty-minus").addEventListener("click", () => {
+        let val = parseInt(qtyInput.value);
+        if (val > 1) {
+          qtyInput.value = val - 1;
+        }
+      });
+      document.getElementById("qty-plus").addEventListener("click", () => {
+        let val = parseInt(qtyInput.value);
+        if (val < 20) {
+          qtyInput.value = val + 1;
+        }
+      });
+
+      // Add to cart listener
+      document.getElementById("add-to-cart-btn").addEventListener("click", () => {
+        const variant = product.variants[activeVariantIndex];
+        const qty = parseInt(qtyInput.value);
+        window.addToCart(product.id, variant.weight, variant.price, qty);
+      });
+
+      // Tab switcher
+      const tabHeaders = document.querySelectorAll(".tab-header");
+      const tabContents = document.querySelectorAll(".tab-content");
+      
+      tabHeaders.forEach(header => {
+        header.addEventListener("click", () => {
+          tabHeaders.forEach(h => h.classList.remove("active"));
+          tabContents.forEach(c => c.classList.remove("active"));
+
+          header.classList.add("active");
+          const targetTabId = `tab-${header.dataset.tab}`;
+          document.getElementById(targetTabId).classList.add("active");
+        });
+      });
+
+      // Populate Related Products
+      const relatedContainer = document.getElementById("related-products-grid");
+      const related = data.products
+        .filter(p => p.category === product.category && p.id !== product.id)
+        .slice(0, 3); // Take up to 3 items
+
+      if (related.length === 0) {
+        // Fallback: take products from other categories
+        relatedContainer.innerHTML = data.products
+          .filter(p => p.id !== product.id)
+          .slice(0, 3)
+          .map(renderCardHtml).join('');
+      } else {
+        relatedContainer.innerHTML = related.map(renderCardHtml).join('');
+      }
+
+      function renderCardHtml(p) {
+        const defaultVar = p.variants[0];
+        const badge = p.bestseller ? 
+          `<span class="product-badge bestseller">Bestseller</span>` : 
+          (p.new ? `<span class="product-badge new">New</span>` : '');
+          
+        return `
+          <div class="product-card">
+            ${badge}
+            <div class="product-img-wrapper">
+              <a href="product.html?id=${p.id}"><img src="${p.image}" alt="${p.name}"></a>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-meta">
+                <div class="product-rating"><i class="fas fa-star"></i> ${p.rating} (${p.reviewsCount})</div>
+              </div>
+              <h3 class="product-card-title"><a href="product.html?id=${p.id}">${p.name}</a></h3>
+              <p class="product-card-desc">${p.description}</p>
+              <div class="product-card-footer">
+                <div class="product-price-info">
+                  <span class="product-card-weight">${defaultVar.weight}</span>
+                  <span class="product-card-price"><span>₹</span>${defaultVar.price}</span>
+                </div>
+                <button onclick="addToCart('${p.id}', '${defaultVar.weight}', ${defaultVar.price}, 1)" class="btn btn-primary btn-add-cart">
+                  <i class="fas fa-shopping-basket"></i> Add
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Sweets & Gift Hampers | Brijwasi Sweets</title>
+  <meta name="description" content="Shop Brijwasi sweets, chocolates, namkeens, bakery items, and gift hampers. Filter by price, weight, and category to find your favorite treats.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Festive Banner -->
+  <div class="festive-banner">
+    ✨ Festive Celebration Sale: Free Delivery on orders above ₹999! ✨
+  </div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <a href="index.html">
+          <span class="logo-icon-gold">🦚</span> Brijwasi
+        </a>
+      </div>
+      
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="nav-sweets"><a href="category.html?cat=sweets">Sweets</a></li>
+          <li class="nav-chocolates"><a href="category.html?cat=chocolates">Chocolates</a></li>
+          <li class="nav-namkeens"><a href="category.html?cat=namkeens">Namkeens</a></li>
+          <li class="nav-bakery"><a href="category.html?cat=bakery">Bakery</a></li>
+          <li class="nav-hampers"><a href="category.html?cat=hampers">Gift Hampers</a></li>
+          <li><a href="track.html">Track Order</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-icons">
+        <a href="contact.html" title="Quick Order Phone"><i class="fas fa-phone"></i> +91 81719 60038</a>
+        <a href="cart.html" title="Shopping Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <a href="about.html" title="Heritage & About"><i class="fas fa-history"></i></a>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Page Header -->
+  <div class="category-page-header">
+    <div class="container">
+      <h1 id="category-page-title">Royal Storefront</h1>
+      <p id="category-page-desc">Explore the authentic taste of Mathura, handmade using pure ingredients.</p>
+    </div>
+  </div>
+
+  <!-- Main Shopping Section -->
+  <section class="section-padding container">
+    <!-- Search Bar -->
+    <div class="search-bar-container">
+      <input type="text" id="search-input" placeholder="Search sweets, namkeens, hampers, chocolates...">
+      <button id="search-btn"><i class="fas fa-search"></i></button>
+    </div>
+
+    <div class="shop-layout">
+      <!-- Sidebar Filters -->
+      <aside class="shop-sidebar">
+        <h3 class="sidebar-title">Filters</h3>
+        
+        <!-- Category Filter -->
+        <div class="filter-group">
+          <h4>Category</h4>
+          <div class="filter-options" id="category-filters">
+            <!-- Dynamically populated categories -->
+          </div>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="filter-group">
+          <h4>Price (Max: ₹<span id="price-val">1500</span>)</h4>
+          <div class="price-slider-container">
+            <input type="range" id="price-range" class="price-slider" min="50" max="1500" value="1500" step="50">
+            <div class="price-values">
+              <span>₹50</span>
+              <span>₹1500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weight Filter -->
+        <div class="filter-group">
+          <h4>Sizes / Weights</h4>
+          <div class="filter-options" id="weight-filters">
+            <label class="filter-checkbox">
+              <input type="checkbox" name="weight" value="100g"> 100g - 200g
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="weight" value="250g"> 250g - 400g
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="weight" value="500g"> 500g
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="weight" value="1kg"> 1kg
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="weight" value="Box"> Special Hampers / Boxes
+            </label>
+          </div>
+        </div>
+
+        <button id="reset-filters-btn" class="btn btn-secondary" style="width: 100%; margin-top: 15px;">Reset Filters</button>
+      </aside>
+
+      <!-- Products Grid Display Area -->
+      <main class="shop-content-area">
+        <div class="shop-toolbar">
+          <div class="toolbar-results">
+            Showing <span id="results-count">0</span> products
+          </div>
+          <div class="toolbar-sort">
+            <label for="sort-select" style="margin-right: 10px; font-weight: 700;">Sort By:</label>
+            <select id="sort-select">
+              <option value="popularity">Bestsellers & Rating</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Main Products Display Grid -->
+        <div class="products-grid" id="shop-products-grid">
+          <!-- Dynamically populated by javascript -->
+        </div>
+
+        <!-- No products message -->
+        <div id="no-products-msg" class="text-center" style="display: none; padding: 50px 0;">
+          <i class="fas fa-cookie-bite" style="font-size: 3.5rem; color: var(--color-gold-light); margin-bottom: 20px;"></i>
+          <h3>No delicacies found</h3>
+          <p style="color: var(--color-text-muted); margin-top: 10px;">Try adjusting your filters or search terms.</p>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-column footer-about">
+        <h3>Brijwasi Sweets</h3>
+        <p>Originating from Mathura, the holy city of Lord Krishna, bringing authentic handcrafted heritage sweets and treats to sweet-lovers across India.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Shop Now</h3>
+        <ul>
+          <li><a href="category.html?cat=sweets">Traditional Sweets</a></li>
+          <li><a href="category.html?cat=chocolates">Delice Chocolates</a></li>
+          <li><a href="category.html?cat=namkeens">Crispy Namkeens</a></li>
+          <li><a href="category.html?cat=bakery">Oven-Fresh Bakery</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Customer Support</h3>
+        <ul>
+          <li><a href="contact.html">Shipping & Delivery</a></li>
+          <li><a href="contact.html">Returns & Refund Policy</a></li>
+          <li><a href="contact.html">Terms & Conditions</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Store Contacts</h3>
+        <p class="contact-info">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Main Market, Mathura, Uttar Pradesh, 281001, India</span>
+        </p>
+        <p class="contact-info">
+          <i class="fas fa-phone-alt"></i>
+          <span>+91 81719 60038</span>
+        </p>
+        <p class="contact-info">
+          <i class="fas fa-envelope"></i>
+          <span>support@brijwasi.com</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Brijwasi Sweets. All rights reserved. Brand Legacy of Mathura.</p>
+      <p>Quick Order: <a href="tel:+918171960038">+91 81719 60038</a> | <a href="http://store.brijwasi.com" target="_blank">store.brijwasi.com</a></p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Quick Order Float -->
+  <a href="#" class="whatsapp-float" aria-label="WhatsApp Order Now">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- JavaScript references -->
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  
+  <!-- Shop Specific Dynamic Filters Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const data = window.BrijwasiData;
+      if (!data) return;
+
+      const productsGrid = document.getElementById("shop-products-grid");
+      const noProductsMsg = document.getElementById("no-products-msg");
+      const categoryFiltersDiv = document.getElementById("category-filters");
+      const searchInput = document.getElementById("search-input");
+      const searchBtn = document.getElementById("search-btn");
+      const priceRange = document.getElementById("price-range");
+      const priceVal = document.getElementById("price-val");
+      const sortSelect = document.getElementById("sort-select");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const resultsCount = document.getElementById("results-count");
+
+      // Get URL params to preset category
+      const urlParams = new URLSearchParams(window.location.search);
+      const activeCatParam = urlParams.get("cat");
+
+      // Highlight active nav item
+      if (activeCatParam) {
+        document.querySelectorAll("nav ul li").forEach(li => li.classList.remove("active"));
+        const activeNavLi = document.querySelector(`.nav-${activeCatParam}`);
+        if (activeNavLi) activeNavLi.classList.add("active");
+      }
+
+      // Populate category checkboxes in sidebar
+      categoryFiltersDiv.innerHTML = data.categories.map(cat => `
+        <label class="filter-checkbox">
+          <input type="checkbox" name="category" value="${cat.id}" ${activeCatParam === cat.id ? 'checked' : ''}>
+          ${cat.name}
+        </label>
+      `).join('');
+
+      // Add dynamic page title details based on categories
+      updatePageTitle();
+
+      function updatePageTitle() {
+        const checkedCats = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+        const titleEl = document.getElementById("category-page-title");
+        const descEl = document.getElementById("category-page-desc");
+
+        if (checkedCats.length === 1) {
+          const catData = data.categories.find(c => c.id === checkedCats[0]);
+          if (catData) {
+            titleEl.textContent = `${catData.name} Range`;
+            descEl.textContent = catData.description;
+            return;
+          }
+        }
+        titleEl.textContent = "Royal Storefront";
+        descEl.textContent = "Explore our handcrafted selection of Mathura sweets, chocolates, namkeens, and hampers.";
+      }
+
+      // Filter and render products
+      function renderProducts() {
+        const query = searchInput.value.toLowerCase().trim();
+        const selectedCategories = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+        const maxPrice = parseInt(priceRange.value);
+        
+        // Weight filters mapping
+        const selectedWeightTypes = Array.from(document.querySelectorAll('input[name="weight"]:checked')).map(cb => cb.value);
+
+        let filtered = data.products.filter(product => {
+          // 1. Search Query
+          const matchesSearch = product.name.toLowerCase().includes(query) || 
+                                product.description.toLowerCase().includes(query) ||
+                                product.ingredients.toLowerCase().includes(query);
+          
+          // 2. Category Checkboxes
+          const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(product.category);
+
+          // 3. Price Filter (looking at first/default variant price)
+          const defaultPrice = product.variants[0].price;
+          const matchesPrice = defaultPrice <= maxPrice;
+
+          // 4. Weight Filters
+          let matchesWeight = true;
+          if (selectedWeightTypes.length > 0) {
+            matchesWeight = product.variants.some(variant => {
+              const weightStr = variant.weight;
+              return selectedWeightTypes.some(selectedWeight => {
+                if (selectedWeight === "Box") {
+                  return weightStr.toLowerCase().includes("box") || weightStr.toLowerCase().includes("piece");
+                }
+                // Check weight ranges (e.g. 100g, 200g, 250g, 500g, 1kg)
+                if (selectedWeight === "100g") {
+                  const val = parseInt(weightStr);
+                  return val >= 100 && val <= 200;
+                }
+                if (selectedWeight === "250g") {
+                  const val = parseInt(weightStr);
+                  return val >= 250 && val <= 400;
+                }
+                return weightStr.toLowerCase().includes(selectedWeight.toLowerCase());
+              });
+            });
+          }
+
+          return matchesSearch && matchesCategory && matchesPrice && matchesWeight;
+        });
+
+        // Sorting
+        const sortBy = sortSelect.value;
+        if (sortBy === "price-low") {
+          filtered.sort((a, b) => a.variants[0].price - b.variants[0].price);
+        } else if (sortBy === "price-high") {
+          filtered.sort((a, b) => b.variants[0].price - a.variants[0].price);
+        } else {
+          // Popularity (Default): bestseller first, then by rating
+          filtered.sort((a, b) => {
+            if (a.bestseller && !b.bestseller) return -1;
+            if (!a.bestseller && b.bestseller) return 1;
+            return b.rating - a.rating;
+          });
+        }
+
+        resultsCount.textContent = filtered.length;
+
+        // Render HTML
+        if (filtered.length === 0) {
+          productsGrid.innerHTML = "";
+          productsGrid.style.display = "none";
+          noProductsMsg.style.display = "block";
+        } else {
+          noProductsMsg.style.display = "none";
+          productsGrid.style.display = "grid";
+          
+          productsGrid.innerHTML = filtered.map(product => {
+            const defaultVariant = product.variants[0];
+            const badgeHtml = product.bestseller ? 
+              `<span class="product-badge bestseller">Bestseller</span>` : 
+              (product.new ? `<span class="product-badge new">New</span>` : '');
+
+            return `
+              <div class="product-card">
+                ${badgeHtml}
+                <div class="product-img-wrapper">
+                  <a href="product.html?id=${product.id}"><img src="${product.image}" alt="${product.name}"></a>
+                </div>
+                <div class="product-card-body">
+                  <div class="product-card-meta">
+                    <div class="product-rating"><i class="fas fa-star"></i> ${product.rating} (${product.reviewsCount})</div>
+                  </div>
+                  <h3 class="product-card-title"><a href="product.html?id=${product.id}">${product.name}</a></h3>
+                  <p class="product-card-desc">${product.description}</p>
+                  <div class="product-card-footer">
+                    <div class="product-price-info">
+                      <span class="product-card-weight">${defaultVariant.weight}</span>
+                      <span class="product-card-price"><span>₹</span>${defaultVariant.price}</span>
+                    </div>
+                    <button onclick="addToCart('${product.id}', '${defaultVariant.weight}', ${defaultVariant.price}, 1)" class="btn btn-primary btn-add-cart">
+                      <i class="fas fa-shopping-basket"></i> Add
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // Event Listeners
+      categoryFiltersDiv.addEventListener("change", () => {
+        updatePageTitle();
+        renderProducts();
+      });
+
+      document.getElementById("weight-filters").addEventListener("change", renderProducts);
+      
+      priceRange.addEventListener("input", () => {
+        priceVal.textContent = priceRange.value;
+        renderProducts();
+      });
+
+      searchInput.addEventListener("input", renderProducts);
+      searchBtn.addEventListener("click", renderProducts);
+      sortSelect.addEventListener("change", renderProducts);
+
+      resetBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        priceRange.value = 1500;
+        priceVal.textContent = 1500;
+        sortSelect.value = "popularity";
+        
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+        
+        // Remove param from URL without refreshing
+        window.history.pushState({}, document.title, window.location.pathname);
+        
+        document.querySelectorAll("nav ul li").forEach(li => li.classList.remove("active"));
+        document.querySelector("nav ul li:first-child").classList.add("active");
+
+        updatePageTitle();
+        renderProducts();
+      });
+
+      // Initial Render
+      renderProducts();
+    });
+  </script>
+</body>
+</html>
